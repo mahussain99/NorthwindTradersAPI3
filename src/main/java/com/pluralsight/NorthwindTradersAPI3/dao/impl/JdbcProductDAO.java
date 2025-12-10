@@ -26,7 +26,8 @@ public class JdbcProductDAO implements IProductDAO {
         List<Product> productList = new ArrayList<>();
         try (Connection connection = dataSource.getConnection();
              PreparedStatement statement = connection.prepareStatement("""
-                       SELECT * FROM Products
+                       SELECT ProductID, ProductName, CategoryID, UnitPrice
+                       FROM Products
                      """);
              ResultSet resultSet = statement.executeQuery()) {
 
@@ -50,7 +51,9 @@ public class JdbcProductDAO implements IProductDAO {
 
         try (Connection connection = dataSource.getConnection();
              PreparedStatement statement = connection.prepareStatement("""
-                     SELECT * FROM Products WHERE ProductID = ?
+                     SELECT ProductID, ProductName, CategoryID, UnitPrice
+                     FROM Products
+                     WHERE ProductID = ?
                      """)) {
 
             statement.setInt(1, productId);
@@ -71,7 +74,7 @@ public class JdbcProductDAO implements IProductDAO {
         return null;
     }
 
-    
+
 }
    /* @Override
     public Product insert(Product product) {
